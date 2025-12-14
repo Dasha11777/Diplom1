@@ -35,14 +35,14 @@ def bun_factory():
     (["Cheese", "Cheese"], ["Cheese", "Cheese"]),  # оба добавляются
     ([], []), 
 ]) 
-def test_add_and_get_ingredients(burger, ingredient_factory, ingredients, expected_names): 
+def test_add_ingredient_add_multiple_ingredients(burger, ingredient_factory, ingredients, expected_names): 
     for name in ingredients: 
         ing = ingredient_factory(name, 10) 
         burger.add_ingredient(ing) 
     actual_names = [i.name for i in burger.ingredients] 
     assert actual_names == expected_names 
  
-def test_remove_existing_ingredient(burger, ingredient_factory): 
+def test_remove_ingredient_remove_existing_ingredient(burger, ingredient_factory): 
     ing1 = ingredient_factory("Tomato", 10) 
     ing2 = ingredient_factory("Lettuce", 5) 
     burger.add_ingredient(ing1) 
@@ -51,7 +51,7 @@ def test_remove_existing_ingredient(burger, ingredient_factory):
     names = [i.name for i in burger.ingredients] 
     assert names == ["Lettuce"] 
  
-def test_remove_non_existing_ingredient_raises_error(burger): 
+def test_remove_ingredient_remove_non_existing_ingredient_raises_error(burger): 
     # удаление по несуществующему индексу должно вызвать ошибку
     with pytest.raises(IndexError):
         burger.remove_ingredient(0)
